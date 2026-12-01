@@ -19,10 +19,13 @@ jobs:
           dotnet-version: '9.0.x' 
 
       - name: Restaurar Dependências
-        run: dotnet restore Autonomax.Backend/Autonomax.Backend.csproj
+        run: dotnet restore Autonomax.Tests/Autonomax.Tests.csproj
 
       - name: Build do Backend
         run: dotnet build Autonomax.Backend/Autonomax.Backend.csproj --configuration Release --no-restore
+
+      - name: Executar Testes Automatizados do Backend
+        run: dotnet test Autonomax.Tests/Autonomax.Tests.csproj --configuration Release --no-restore --verbosity normal
 
   # JOB 2: Validar Frontend (React + Vite)
   frontend-validation:
@@ -39,6 +42,11 @@ jobs:
         run: |
           cd Autonomax.Frontend
           npm install
+
+      - name: Executar Testes Automatizados do Frontend
+        run: |
+          cd Autonomax.Frontend
+          npm test
 
       - name: Build do Frontend
         run: |
